@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inspo — Мини сайт</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f172a; /* night */
+      --bg2:#611313; /* deep red */
+      --accent:#7ce3d8;
+      --card:#0f1b2a80;
+      --glass: rgba(255,255,255,0.04);
+      --text:#e6f0ff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;font-family:'Poppins',system-ui,Segoe UI,Roboto,Arial;
+      color:var(--text);background:radial-gradient(1200px 600px at 10% 20%, rgba(124,227,216,0.06), transparent),
+      linear-gradient(180deg,var(--bg1),var(--bg2));
+      display:flex;align-items:center;justify-content:center;padding:40px;
+      background-attachment:fixed;
+    }
+    /* subtle texture using repeating-radial-gradient */
+    body::before{
+      content:"";position:fixed;inset:0;pointer-events:none;opacity:0.06;
+      background-image:repeating-radial-gradient(circle at 10% 10%, rgba(118, 230, 7, 0.02) 0 1px, transparent 2px 8px);
+      mix-blend-mode:overlay;z-index:0;
+    }
+
+    .wrap{z-index:1;display:grid;grid-template-columns:1fr 420px;gap:40px;max-width:1100px;width:100%;align-items:center}
+
+    .hero{
+      padding:36px;border-radius:18px;background:linear-gradient(180deg, rgba(181, 66, 189, 0.02), rgba(255,255,255,0.01));
+      box-shadow:0 10px 30px rgb(255, 255, 255);backdrop-filter: blur(6px);
+    }
+    h1{font-size:48px;margin:0 0 12px 0;line-height:1.02;font-weight:900;letter-spacing:-1px;
+      text-shadow: 0 2px 0 rgba(232, 12, 12, 0.6);}
+    h1 .stroke{ -webkit-text-stroke:1px rgba(124,227,216,0.18); color:transparent; background-clip:text}
+    p.lead{opacity:0.85;margin:0 0 20px 0;font-weight:500}
+
+    .features{display:flex;gap:12px;flex-wrap:wrap}
+    .chip{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.06);background:var(--glass);font-size:14px}
+
+    /* sidebar card */
+    .card{background:linear-gradient(180deg, rgba(174, 81, 193, 0.02), rgba(255,255,255,0.01));border-radius:14px;padding:22px;box-shadow:0 8px 24px rgba(2,6,23,0.6)}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .blob{width:56px;height:56px;border-radius:14px;background:conic-gradient(from 200deg,#58f0d9,#6bd3ff,#a58bff);display:flex;align-items:center;justify-content:center;font-weight:900;color:#042235}
+    .meta{margin-top:16px}
+    .meta p{margin:0;font-size:14px}
+
+    .btn{display:inline-block;margin-top:18px;padding:10px 16px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent),#6bd3ff);color:#042235;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(44,169,156,0.12);transition:transform .15s ease}
+    .btn:active{transform:translateY(1px)}
+
+    footer{margin-top:18px;font-size:13px;opacity:0.8}
+
+    /* small responsive */
+    @media (max-width:880px){.wrap{grid-template-columns:1fr;}.hero h1{font-size:34px}}
+    .avatar {
+  width: 200px;
+  height: 200px;
+  border-radius: 20px;
+  border: 3px solid #7ce3d8;
+  object-fit: cover;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.avatar:hover {
+  transform: scale(1.05);
+}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>BSTRD<span class="stroke">SH1FTER</span> — ЕСЛИ НЕ РЕГАЕТ АДАПТИРУЙСЯ</h1>
+      <p class="lead">Снюпи лучший крутой 10лвл, магнетик шлюха, дима пиздабол, Владислав 52.</p>
+
+      <div class="features">
+        <span class="chip">HTML</span>
+        <span class="chip">CSS</span>
+        <span class="chip">JS</span>
+        <span class="chip">Анимация</span>
+      </div>
+
+      <div style="margin-top:24px;display:flex;gap:12px;align-items:center">
+        <button class="btn" id="demoBtn">"регает"</button>
+        <div style="opacity:0.9"><strong></strong>"не регает"</div>
+      </div>
+
+      <footer>Ле братишка намальна разгаваривай да <code>index.html</code></footer>
+    </section>
+
+    <aside class="card">
+      <div class="logo">
+        <div class="blob">PC</div>
+        <div>
+          <strong>BSTRDSH1FTER</strong>
+          <div style="font-size:13px;opacity:0.8">ЕСЛИ НЕ РЕГАЕТ — АДАПТИРУЙСЯ</div>
+        </div>
+      </div>
+
+      <div class="meta">
+        <p><strong>Автор:</strong> Никита (пример)</p>
+        <p><strong>Техника:</strong> современный градиент, glass, текстура</p>
+      </div>
+
+      <button class="btn" id="themeBtn">Воч демо</button>
+    </aside>
+  </div>
+<img src="sh1fter.jpg" alt="мой друг" class="avatar">
+  
+  <script>
+    // Простейшая интерактивность
+    document.getElementById('demoBtn').addEventListener('click', ()=>{
+      alert('Всё работает! Попробуй изменить текст и стиль в коде.');
+    });
+
+    document.getElementById('themeBtn').addEventListener('click', ()=>{
+      const hint = 'Совет: меняй цвета в :root (CSS) — это самый быстрый способ поменять внешний вид.';
+      if(confirm(hint + '\n\nОткрыть справку в консоли?')){
+        console.log('Подсказка: попробуй менять --accent, --bg1 и --bg2 в :root.');
+      }
+    });
+  </script>
+</body>
+</html>
